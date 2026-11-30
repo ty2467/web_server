@@ -65,6 +65,7 @@
           <th>Title</th>
           <th>Category</th>
           <th>Publish Date & Time</th>
+          <th class="views-col">Views</th>
           <th class="action-col"></th>
         </tr>
         </thead>
@@ -103,9 +104,13 @@
                 <td class="title-col"><strong>{{ item.title }}</strong></td>
                 <td class="category-col">{{ item.category }}</td>
                 <td class="date-col">{{ item.date_time | date: 'MMM d, y, h:mm a' }}</td>
-		<td class="action-col" (click)="$event.stopPropagation()">
-  		  <button class="row-delete-btn" (click)="askDelete(item)">Delete</button>
-		</td>
+                <td class="views-col">{{ item.view_count === null ? '—' : (item.view_count | number) }}</td>
+
+                <td class="action-col" (click)="$event.stopPropagation()">
+                  <button class="row-comments-btn" (click)="goToComments(item.id)">Comments</button>
+                  <button class="row-delete-btn" (click)="askDelete(item)">Delete</button>
+                </td>
+
               </tr>
             } @empty {
               <tr>

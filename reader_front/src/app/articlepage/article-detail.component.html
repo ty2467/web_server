@@ -52,6 +52,9 @@
       </div>
     </div>
 
+    <app-article-comments [slug]="article()!.slug"></app-article-comments>
+
+
   </article>
 
   <aside class="article-sidebar" *ngIf="suggestedArticles().length > 0">

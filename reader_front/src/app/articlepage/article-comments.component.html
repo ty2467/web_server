@@ -1,0 +1,44 @@
+<section class="comments">
+  <h3 class="comments-heading">
+    评论<span class="comments-count" *ngIf="total() > 0">{{ total() }}</span>
+  </h3>
+
+  <div class="comment-form">
+    <textarea class="comment-input"
+              rows="3"
+              placeholder="匿名发表评论（支持中文和英文）"
+              [value]="draft()"
+              [disabled]="submitting()"
+              (input)="onInput($event)"></textarea>
+
+    <div class="comment-form-footer">
+      <span class="comment-error" *ngIf="draftProblem() ?? serverError() as msg">{{ msg }}</span>
+      <span class="comment-counter" [class.over]="draftLength() > max">{{ draftLength() }}/{{ max }}</span>
+      <button class="comment-submit" type="button" [disabled]="!canSubmit()" (click)="submit()">
+        {{ submitting() ? '发送中…' : '发表' }}
+      </button>
+    </div>
+  </div>
+
+  <ol class="comment-list" *ngIf="comments().length > 0">
+    <li class="comment" *ngFor="let c of comments(); trackBy: trackById">
+      <div class="comment-meta">
+        <span class="comment-author">匿名用户</span>
+        <span class="comment-sep">·</span>
+        <time [attr.datetime]="c.createdAt">{{ c.createdAt | date: 'yyyy-MM-dd HH:mm' }}</time>
+        <button class="comment-delete" type="button"
+                *ngIf="canDelete(c)"
+                [disabled]="deletingId() === c.id"
+                (click)="remove(c)">删除</button>
+      </div>
+      <p class="comment-body">{{ c.body }}</p>
+    </li>
+  </ol>
+
+  <p class="comments-empty" *ngIf="!loading() && comments().length === 0">还没有评论，来说两句吧</p>
+
+  <button class="comments-more" type="button"
+          *ngIf="hasMore()" [disabled]="loading()" (click)="loadMore()">
+    {{ loading() ? '加载中…' : '加载更多' }}
+  </button>
+</section>

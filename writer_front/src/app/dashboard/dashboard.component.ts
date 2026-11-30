@@ -12,6 +12,7 @@ interface EditorialItem {
   title: string;
   category: string;
   date_time: string;
+  view_count: number | null;
 }
 
 /** for */
@@ -150,6 +151,9 @@ export class DashboardComponent implements OnInit {
 
   goToFullEdit(id: number) {
     this.router.navigate(['/ingest'], { queryParams: { edit: id } });
+  }
+  goToComments(id: number) {
+    this.router.navigate(['/dashboard', id, 'comments']);
   }
 
   ngOnInit(): void {

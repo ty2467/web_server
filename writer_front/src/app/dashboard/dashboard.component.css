@@ -407,8 +407,27 @@ input[type="checkbox"]:checked::after {
 
 /* --- Single Delete --- */
 .action-col {
-  width: 80px;
+  width: 170px;
   text-align: right;
+  white-space: nowrap;
+}
+
+.row-comments-btn {
+  background: transparent;
+  color: #ee812b;
+  border: 1px solid rgba(238, 129, 43, 0.3);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: all 0.2s ease;
+}
+
+.row-comments-btn:hover {
+  background: #ee812b;
+  color: #fff;
 }
 
 .row-delete-btn {
@@ -521,4 +540,12 @@ input[type="checkbox"]:checked::after {
   padding: 0 4px;
   color: #a0a0a0;
   font-weight: 700;
+}
+
+.views-col {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #777;
+  font-size: 0.85rem;
 }

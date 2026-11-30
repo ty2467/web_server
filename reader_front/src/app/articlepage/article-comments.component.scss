@@ -1,0 +1,150 @@
+.comments {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.comments-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: #1a1a1a;
+}
+
+.comments-count {
+  margin-left: 0.4rem;
+  font-weight: 600;
+  color: #ee812b;
+}
+
+/* ---- form ---- */
+
+.comment-form { margin-bottom: 1.5rem; }
+
+.comment-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 5rem;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: #ee812b;
+  }
+
+  &:disabled { background: #fafafa; }
+}
+
+.comment-form-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.comment-error {
+  color: #c0392b;
+  margin-right: auto;
+}
+
+.comment-counter {
+  margin-left: auto;
+  color: #999;
+  font-variant-numeric: tabular-nums;
+
+  &.over { color: #c0392b; }
+}
+
+.comment-error + .comment-counter { margin-left: 0; }
+
+.comment-submit {
+  padding: 0.4rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: #ee812b;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:disabled {
+    background: #f3c19a;
+    cursor: default;
+  }
+}
+
+/* ---- list ---- */
+
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.comment {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #999;
+  margin-bottom: 0.35rem;
+}
+
+.comment-delete {
+  margin-left: auto;
+  padding: 0;
+  font-size: 0.78rem;
+  color: #999;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { color: #c0392b; }
+  &:disabled { cursor: default; opacity: 0.5; }
+}
+
+.comment-author { color: #555; font-weight: 600; }
+.comment-sep { opacity: 0.5; }
+
+.comment-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #222;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comments-empty {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.comments-more {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.85rem;
+  color: #555;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { color: #ee812b; border-color: #ee812b; }
+  &:disabled { cursor: default; opacity: 0.6; }
+}

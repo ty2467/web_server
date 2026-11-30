@@ -262,9 +262,11 @@ public class SpringBootTutorialApplication {
      * * -> pull or delete specific data.
      */
     // --- Handler for Angular Dashboard (untouched — only the editor_db -> editors_db typo fix) ---
-        @GetMapping("/api/articles/summary")
+    @GetMapping("/api/articles/summary")
     public List<EditorialItemDTO> getArticleSummaries() {
-        String sql = "SELECT id, title, category, date_time FROM editors_db ORDER BY date_time DESC";
+        String sql = "SELECT e.id, e.title, e.category, e.date_time, d.view_count " +
+                "FROM editors_db e LEFT JOIN article_display d ON d.editors_db_id = e.id " +
+                "ORDER BY e.date_time DESC";
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             EditorialItemDTO item = new EditorialItemDTO();
             item.setId(rs.getLong("id"));
@@ -272,6 +274,8 @@ public class SpringBootTutorialApplication {
             item.setCategory(rs.getString("category"));
             // Converting SQL Timestamp to String for the TS interface
             item.setDate_time(rs.getTimestamp("date_time").toString());
+            int views = rs.getInt("view_count");
+            item.setView_count(rs.wasNull() ? null : views);
             return item;
         });
     }
@@ -341,6 +345,9 @@ public class SpringBootTutorialApplication {
 
         try {
             int rowsAffected = jdbcTemplate.update(sql, ids.toArray());
+            jdbcTemplate.update(
+                    String.format("DELETE FROM article_comment WHERE editors_db_id IN (%s)", placeholders),
+                    ids.toArray());
 
             for (Long id : ids) {
                 eventPublisher.publish(id, "delete");
@@ -574,7 +581,23 @@ public class SpringBootTutorialApplication {
             return item;
         }, vec, k);
 
+        // Views filled in afterwards, not joined: a join on the vector query
+        // risks MariaDB dropping the HNSW index path.
+        attachViewCounts(items);
+
         return ResponseEntity.ok(items);
+    }
+
+    /** Sets view_count on each item from article_display; stays null if not synced/published. */
+    private void attachViewCounts(List<EditorialItemDTO> items) {
+        if (items.isEmpty()) return;
+        Map<Long, EditorialItemDTO> byId = new java.util.HashMap<>();
+        for (EditorialItemDTO it : items) byId.put(it.getId(), it);
+        String placeholders = String.join(",", java.util.Collections.nCopies(byId.size(), "?"));
+        jdbcTemplate.query(
+                "SELECT editors_db_id, view_count FROM article_display WHERE editors_db_id IN (" + placeholders + ")",
+                rs -> { byId.get(rs.getLong("editors_db_id")).setView_count(rs.getInt("view_count")); },
+                byId.keySet().toArray());
     }
 
     /**
@@ -830,6 +853,7 @@ class EditorialItemDTO {
     private String title;
     private String category;
     private String date_time;
+    private Integer view_count;
 
     // Getters and Setters
     public Long getId() { return id; }
@@ -843,8 +867,10 @@ class EditorialItemDTO {
 
     public String getDate_time() { return date_time; }
     public void setDate_time(String date_time) { this.date_time = date_time; }
-}
 
+    public Integer getView_count() { return view_count; }
+    public void setView_count(Integer view_count) { this.view_count = view_count; }
+}
 
 
 @Configuration

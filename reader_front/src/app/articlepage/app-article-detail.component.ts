@@ -5,11 +5,13 @@ import { HttpClient } from '@angular/common/http';
 import { Title, Meta } from '@angular/platform-browser';
 import { Article, ARTICLE_SCHEMA_VERSION } from './article.model';
 import { TrustedHtmlPipe } from './trusted-html.pipe';
+import { ArticleCommentsComponent } from './article-comments.component';
+
 
 @Component({
   selector: 'app-article-detail',
   standalone: true,
-  imports: [CommonModule, DatePipe, TrustedHtmlPipe],
+  imports: [CommonModule, DatePipe, TrustedHtmlPipe, ArticleCommentsComponent],
   templateUrl: './article-detail.component.html',
   styleUrl: './article-detail.component.scss',
 })

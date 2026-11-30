@@ -1,0 +1,79 @@
+<div class="ca-wrapper">
+  <div class="ca-container">
+
+    <a routerLink="/dashboard" class="ca-back">← Dashboard</a>
+    <h3 class="ca-title">评论管理<span class="ca-article">{{ title() || ('#' + articleId) }}</span></h3>
+
+    <div class="ca-tabs">
+      <button type="button" [class.is-active]="filter() === 'all'" (click)="setFilter('all')">
+        全部 {{ counts().visible + counts().hidden }}
+      </button>
+      <button type="button" [class.is-active]="filter() === 'visible'" (click)="setFilter('visible')">
+        显示中 {{ counts().visible }}
+      </button>
+      <button type="button" [class.is-active]="filter() === 'hidden'" (click)="setFilter('hidden')">
+        已隐藏 {{ counts().hidden }}
+      </button>
+
+      @if (ipFilter(); as ip) {
+      <button type="button" class="ca-ip-chip" (click)="toggleIp(ip)">来源 {{ shortIp(ip) }} ✕</button>
+      }
+    </div>
+
+    <div class="ca-bulk">
+      <label class="ca-check">
+        <input type="checkbox" [checked]="allSelected()" (change)="toggleAll()" [disabled]="!comments().length">
+        全选
+      </label>
+      <span class="ca-selected">已选 {{ selected().size }}</span>
+      <button type="button" class="ca-act" [disabled]="!selected().size || busy()" (click)="hideSelected()">隐藏</button>
+      <button type="button" class="ca-act" [disabled]="!selected().size || busy()" (click)="showSelected()">恢复</button>
+      <button type="button" class="ca-act ca-danger" [disabled]="!selected().size || busy()" (click)="deleteSelected()">删除</button>
+    </div>
+
+    @if (status()) {
+    <div class="ca-status">{{ status() }}</div>
+    }
+
+    <ol class="ca-list">
+      @for (c of comments(); track c.id) {
+      <li class="ca-item" [class.is-hidden]="c.state === 'hidden'">
+        <input type="checkbox" class="ca-item-check" [checked]="isSelected(c.id)" (change)="toggle(c.id)">
+
+        <div class="ca-item-main">
+          <div class="ca-meta">
+            <span>{{ c.createdAt }}</span>
+            <button type="button" class="ca-ip" title="只看此来源的评论" (click)="toggleIp(c.ipHash)">
+              {{ shortIp(c.ipHash) }}
+            </button>
+            @if (c.state === 'hidden') {
+            <span class="ca-badge">已隐藏</span>
+            }
+          </div>
+          <p class="ca-body">{{ c.body }}</p>
+        </div>
+
+        <div class="ca-item-actions">
+          @if (c.state === 'visible') {
+          <button type="button" class="ca-act" [disabled]="busy()" (click)="setState([c.id], 'hidden')">隐藏</button>
+          } @else {
+          <button type="button" class="ca-act" [disabled]="busy()" (click)="setState([c.id], 'visible')">恢复</button>
+          }
+          <button type="button" class="ca-act ca-danger" [disabled]="busy()" (click)="remove([c.id])">删除</button>
+        </div>
+      </li>
+      }
+    </ol>
+
+    @if (!loading() && !comments().length) {
+    <p class="ca-empty">没有评论</p>
+    }
+
+    @if (hasMore()) {
+    <button type="button" class="ca-more" [disabled]="loading()" (click)="loadMore()">
+      {{ loading() ? '加载中…' : '加载更多' }}
+    </button>
+    }
+
+  </div>
+</div>
