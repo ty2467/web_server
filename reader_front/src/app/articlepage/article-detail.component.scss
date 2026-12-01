@@ -138,3 +138,35 @@ figcaption {
   .article-container { flex-direction: column; }
   .article-sidebar { width: 100%; }
 }
+/* ---- like (in byline) ---- */
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.15rem;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: #ee812b;
+    stroke-width: 2;
+    transition: fill 0.2s ease, transform 0.15s ease;
+  }
+
+  &:hover:not(:disabled) svg { transform: scale(1.15); }
+
+  &.liked {
+    cursor: default;
+
+    svg { fill: #ee812b; }
+  }
+}
+
+.like-count { font-variant-numeric: tabular-nums; }

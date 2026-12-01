@@ -298,6 +298,7 @@ public class SpringBootTutorialApplication {
                 req.setLead_image_url(rs.getString("lead_image_url"));
                 req.setLead_image_caption(rs.getString("lead_image_caption"));
                 req.setView_count(rs.getInt("view_count"));
+                req.setLike_count(rs.getInt("like_count"));
                 //null check because intra_section_zone can be null
                 int intraZone = rs.getInt("intra_section_zone");
                 req.setIntra_section_zone(rs.wasNull() ? null : intraZone);
@@ -614,6 +615,8 @@ public class SpringBootTutorialApplication {
         // a serialization failure falls through to the outer handler below.
         int viewCount = article.getView_count() == null || article.getView_count() < 0
                 ? 0 : article.getView_count();
+        int likeCount = article.getLike_count() == null || article.getLike_count() < 0
+                ? 0 : article.getLike_count();
 
         List<ContentBlock> blocks = article.getContent_blocks() != null
                 ? article.getContent_blocks() : new ArrayList<>();
@@ -642,18 +645,18 @@ public class SpringBootTutorialApplication {
             if (isUpdate) {
                 String updateSql = "UPDATE editors_db SET title=?, summary=?, author=?, category=?, " +
                         "date_time=?, section_zone=?, intra_section_zone=?, category_position=?, category_intra=?, " +
-                        "lead_image_url=?, lead_image_caption=?, content_blocks=?, view_count=? WHERE id=?";
+                        "lead_image_url=?, lead_image_caption=?, content_blocks=?, view_count=?, like_count=? WHERE id=?";
                 jdbcTemplate.update(updateSql,
                         article.getTitle(), article.getSummary(), article.getAuthor(), article.getCategory(),
                         parseDateTimeLocal(article.getDate_time()), article.getSection_zone(),
                         article.getIntra_section_zone(), article.getCategory_position(), article.getCategory_intra(),
                         article.getLead_image_url(), article.getLead_image_caption(),
-                        blocksJson, viewCount, articleId);
+                        blocksJson, viewCount, likeCount, articleId);
             } else {
                 String insertSql = "INSERT INTO editors_db (title, summary, author, category, " +
                         "date_time, section_zone, intra_section_zone, category_position, category_intra, " +
-                        "lead_image_url, lead_image_caption, content_blocks, view_count) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                        "lead_image_url, lead_image_caption, content_blocks, view_count, like_count) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
                 KeyHolder keyHolder = new GeneratedKeyHolder();
                 jdbcTemplate.update(connection -> {
@@ -679,6 +682,7 @@ public class SpringBootTutorialApplication {
                     ps.setString(11, article.getLead_image_caption());
                     ps.setString(12, blocksJson);
                     ps.setInt(13, viewCount);
+                    ps.setInt(14, likeCount);
                     return ps;
                 }, keyHolder);
 
@@ -776,6 +780,8 @@ class ArticleRequest {
     private String category_position;
     private Integer category_intra;
 
+    private Integer like_count;
+
 
     // Getters and Setters
     public String getTitle() { return title; }
@@ -808,6 +814,9 @@ class ArticleRequest {
     public void setCategory_position(String category_position) { this.category_position = category_position; }
     public Integer getCategory_intra() { return category_intra; }
     public void setCategory_intra(Integer category_intra) { this.category_intra = category_intra; }
+
+    public Integer getLike_count() { return like_count; }
+    public void setLike_count(Integer like_count) { this.like_count = like_count; }
 
 }
 

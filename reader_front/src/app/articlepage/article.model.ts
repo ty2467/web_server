@@ -74,4 +74,6 @@ export interface Article {
   readingTimeMinutes: number;
 
   viewCount: number;
+
+  likeCount: number;
 }

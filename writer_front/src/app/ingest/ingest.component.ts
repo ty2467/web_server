@@ -216,6 +216,8 @@ export class IngestComponent implements OnInit, OnDestroy, MediaHost {
        lead_image_url: new FormControl(''),
        lead_image_caption: new FormControl(''),
        view_count: new FormControl<number>(0, [Validators.min(0), Validators.max(4294967295)]),
+       like_count: new FormControl<number>(0, [Validators.min(0), Validators.max(4294967295)]),
+
      }, { validators: zonePicked });
 
      // ONE rule, ONE place. Previously this subscription hand-inlined half of
@@ -420,7 +422,8 @@ export class IngestComponent implements OnInit, OnDestroy, MediaHost {
       in_column: false,
       cat_main: false,
       cat_column: false,
-      view_count: 0
+      view_count: 0,
+      like_count: 0
     });
     this.syncIntraZoneValidity();
     this.syncCategoryIntraValidity();
@@ -818,6 +821,7 @@ export class IngestComponent implements OnInit, OnDestroy, MediaHost {
          category_intra: data.category_intra,
          lead_image_url: data.lead_image_url,
          view_count: data.view_count ?? 0,
+          like_count: data.like_count ?? 0,
          lead_image_caption: data.lead_image_caption
        });
        this.leadImagePreview = data.lead_image_url || null;

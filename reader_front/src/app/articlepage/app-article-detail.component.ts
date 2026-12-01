@@ -39,6 +39,8 @@ export class ArticleDetailComponent {
     this.route.data.subscribe(data => {
       const resolved = data['article'] as Article | null;
       this.article.set(resolved);
+      this.likeCount.set(resolved?.likeCount ?? 0);
+      this.liked.set(resolved ? hasLiked(resolved.slug) : false);
       if (resolved) {
         this.fetchSuggested(resolved.slug);
       }
@@ -69,6 +71,35 @@ export class ArticleDetailComponent {
       : n.toLocaleString();
   });
 
+  likeCount = signal(0);
+  liked = signal(false);
+
+  likeCountLabel = computed(() => {
+    const n = this.likeCount();
+    return n >= 10_000 ? (n / 10_000).toFixed(1).replace(/\.0$/, '') + '万'
+      : n.toLocaleString();
+  });
+
+  /** One like per browser. Optimistic +1; rolled back if the POST fails. */
+  like(): void {
+    const a = this.article();
+    if (!a || this.liked()) return;
+
+    this.liked.set(true);
+    this.likeCount.update(n => n + 1);
+    setLiked(a.slug, true);
+
+    this.http.post(`/api/articles/${a.slug}/like`, null).subscribe({
+      error: err => {
+        console.error('like failed', err);
+        setLiked(a.slug, false);
+        if (this.article()?.slug === a.slug) {
+          this.liked.set(false);
+          this.likeCount.update(n => Math.max(0, n - 1));
+        }
+      },
+    });
+  }
   /** Secondary, non-blocking — the article itself must still render if
    *  this fails, so it's fetched here rather than in the route resolver. */
   private fetchSuggested(slug: string): void {
@@ -94,3 +125,28 @@ export class ArticleDetailComponent {
     link.href = url;
   }
 }
+const LIKED_KEY = 'phx.likedArticles';
+
+function readLiked(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(LIKED_KEY) ?? '[]');
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+function hasLiked(slug: string): boolean {
+  return readLiked().includes(slug);
+}
+
+function setLiked(slug: string, on: boolean): void {
+  try {
+    const list = readLiked().filter(s => s !== slug);
+    if (on) list.push(slug);
+    localStorage.setItem(LIKED_KEY, JSON.stringify(list));
+  } catch {
+    /* storage unavailable — like still counts server-side, just not remembered */
+  }
+}
+

@@ -48,6 +48,18 @@ class ArticleDetailController {
         return updated == 0 ? ResponseEntity.notFound().build() : ResponseEntity.noContent().build();
     }
 
+    /** Heart click. Same atomic increment as recordView; the client already
+     *  shows +1 optimistically, so nothing to return. */
+    @PostMapping("/articles/{slug}/like")
+    public ResponseEntity<Void> recordLike(@PathVariable String slug) {
+        int updated = jdbcTemplate.update(
+                "UPDATE article_display SET like_count = like_count + 1 " +
+                        "WHERE slug = ? AND state = 'published'",
+                slug
+        );
+        return updated == 0 ? ResponseEntity.notFound().build() : ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/articles/{slug}")
     public ResponseEntity<ArticleDetailDTO> getArticle(@PathVariable String slug) {
         System.out.println("any activation");
@@ -69,6 +81,7 @@ class ArticleDetailController {
                     dto.readingTimeMinutes = rs.getInt("reading_time_minutes");
                     dto.blocks = rs.getString("content_blocks"); // already display-shape JSON, embedded raw
                     dto.viewCount = rs.getInt("view_count");
+                    dto.likeCount = rs.getInt("like_count");
                     System.out.println("basic construction terminal point reached");
                     String leadUrl = rs.getString("lead_image_url");
                     if (leadUrl != null) {
@@ -140,6 +153,7 @@ class ArticleDetailDTO {
 
     public int readingTimeMinutes;
     public int viewCount;
+    public int likeCount;
 
 }
 
