@@ -110,7 +110,8 @@ export class ArticleDetailComponent {
     const a = this.article();
     if (!a) return;
 
-    const data: ShareData = { title: a.headline, url: a.canonicalUrl };
+    const url = window.location.href;
+    const data: ShareData = { title: a.headline, url };
 
     if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
       try {
@@ -122,14 +123,13 @@ export class ArticleDetailComponent {
     }
 
     try {
-      await navigator.clipboard.writeText(a.canonicalUrl);
+      await navigator.clipboard.writeText(url);
       this.shareCopied.set(true);
       setTimeout(() => this.shareCopied.set(false), 2000);
     } catch (err) {
       console.error('copy link failed', err);
     }
   }
-
 
 
   /** Secondary, non-blocking — the article itself must still render if
