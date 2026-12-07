@@ -24,6 +24,14 @@
           </svg>
           <span class="like-count">{{ likeCountLabel() }}</span>
         </button>
+        <button type="button" class="share-btn"
+                aria-label="分享"
+                (click)="share()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>
+          </svg>
+          <span>{{ shareCopied() ? '已复制链接' : '分享' }}</span>
+        </button>
         <ng-container *ngIf="showUpdated()">
           <span class="byline-sep">·</span>
           <time class="byline-date byline-updated" [attr.datetime]="article()?.updatedAt">

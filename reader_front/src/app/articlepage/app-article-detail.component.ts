@@ -100,6 +100,38 @@ export class ArticleDetailComponent {
       },
     });
   }
+
+
+  shareCopied = signal(false);
+
+  /** Native share sheet where supported (Messages, WeChat, Mail, …);
+   *  otherwise copy the canonical URL. */
+  async share(): Promise<void> {
+    const a = this.article();
+    if (!a) return;
+
+    const data: ShareData = { title: a.headline, url: a.canonicalUrl };
+
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      try {
+        await navigator.share(data);
+      } catch (err) {
+        if ((err as DOMException).name !== 'AbortError') console.error('share failed', err);
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(a.canonicalUrl);
+      this.shareCopied.set(true);
+      setTimeout(() => this.shareCopied.set(false), 2000);
+    } catch (err) {
+      console.error('copy link failed', err);
+    }
+  }
+
+
+
   /** Secondary, non-blocking — the article itself must still render if
    *  this fails, so it's fetched here rather than in the route resolver. */
   private fetchSuggested(slug: string): void {
