@@ -10,6 +10,7 @@ import { catchError, map, of, switchMap } from 'rxjs';
 import { AboutComponent } from './about/about.component';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { ContactComponent } from './contact/contact.component';
+import { SurveyComponent } from './survey/survey.component';
 
 const staticHtml = (file: string) => () =>
   inject(HttpClient).get(`/pages/${file}`, { responseType: 'text' }).pipe(
@@ -107,5 +108,6 @@ export const routes: Routes = [
     data: { title: '隱私權保護聲明' },
     resolve: { html: staticHtml('privacy.html') }
   },
+  { path: 'survey', component: SurveyComponent },
   { path: '', redirectTo: '/home', pathMatch: 'full' }
 ];

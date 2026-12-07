@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { forkJoin, map } from 'rxjs';
 import { Article, rendition } from './layout.model';
 
+
 const SEARCH_UI = {
   zh: {
     results: (q: string) => `「${q}」的搜索結果`,
