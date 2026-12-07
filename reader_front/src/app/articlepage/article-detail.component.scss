@@ -170,3 +170,27 @@ figcaption {
 }
 
 .like-count { font-variant-numeric: tabular-nums; }
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.15rem;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: #ee812b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover svg { transform: scale(1.15); }
+}
