@@ -3,6 +3,19 @@
 .careers-banner { display: block; flex-shrink: 0; }
 .careers-banner img { height: 50px; width: auto; display: block; }
 
+.top-link {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  left: 160px;
+  color: #ee812b;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.top-link:hover { text-decoration: underline; }
+
 @media (min-width: 768px) {
   .careers-banner img { height: 63px; }
 }
@@ -486,13 +499,4 @@ main {
    4. LARGE MONITOR BREAKPOINT (>= 1600px)
    ========================================= */
 
-.top-link {
-  flex: 1;
-  text-align: center;
-  color: #ee812b;
-  font-size: 1.05rem;
-  font-weight: 800;
-  text-decoration: none;
-}
 
-.top-link:hover { text-decoration: underline; }
