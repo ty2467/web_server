@@ -397,4 +397,8 @@
                 0 10px 20px rgba(0, 0, 0, 0.04);
   }
 
-  /* its divider would curl at the
+  /* its divider would curl at the rounded corners */
+  .side-article:hover {
+    border-bottom-color: transparent;
+  }
+}
