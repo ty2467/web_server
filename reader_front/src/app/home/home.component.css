@@ -333,3 +333,57 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* =========================================
+   7. ARTICLE HOVER HIGHLIGHT
+   ========================================= */
+:host {
+  --article-hl: rgba(238, 129, 43, 0.08);
+}
+
+/* 主板 / 高光 中心: text + media as one hit box. Repeats the
+   .lead-story flex rules one level down, so the existing
+   .lead-content / .media-wrapper sizing still applies inside it. */
+.lead-link {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .lead-link {
+    flex: 1;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1100px) {
+  .top-lead-stack .lead-link {
+    gap: 30px;
+  }
+}
+
+@media (hover: hover) {
+  :is(.lead-link,
+      .top-news > .lead-story,
+      .side-article,
+      .top-lead-stack .secondary-column,
+      .major-container .secondary-column,
+      .matrix-item) {
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  :is(.lead-link,
+      .top-news > .lead-story,
+      .side-article,
+      .top-lead-stack .secondary-column,
+      .major-container .secondary-column,
+      .matrix-item):hover {
+    background-color: var(--article-hl);
+    box-shadow: 0 0 0 10px var(--article-hl);
+    border-radius: 8px;
+  }
+}
