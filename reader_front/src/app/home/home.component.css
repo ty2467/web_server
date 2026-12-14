@@ -338,7 +338,9 @@
    7. ARTICLE HOVER HIGHLIGHT
    ========================================= */
 :host {
-  --article-hl: rgba(238, 129, 43, 0.08);
+  --hl-bg: #fff8f2;
+  --hl-ring: rgba(238, 129, 43, 0.12);
+  --hl-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 /* 主板 / 高光 中心: text + media as one hit box. Repeats the
@@ -365,25 +367,34 @@
   }
 }
 
+/* The box that gets highlighted: padding inside, cancelled by a
+   negative inline margin so the content doesn't move sideways. */
+:is(.lead-link,
+    .top-news > .lead-story,
+    .side-article,
+    .top-lead-stack .secondary-column,
+    .major-container .secondary-column,
+    .matrix-item) {
+  padding: 10px;
+  margin-inline: -10px;
+  cursor: pointer;
+  transition: background-color 0.4s var(--hl-ease),
+              transform 0.4s var(--hl-ease),
+              box-shadow 0.4s var(--hl-ease);
+}
+
 @media (hover: hover) {
   :is(.lead-link,
       .top-news > .lead-story,
       .side-article,
       .top-lead-stack .secondary-column,
       .major-container .secondary-column,
-      .matrix-item) {
-    cursor: pointer;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      .matrix-item):hover {
+    background-color: var(--hl-bg);
+    border-radius: 16px;
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px var(--hl-ring),
+                0 10px 20px rgba(0, 0, 0, 0.04);
   }
 
-  :is(.lead-link,
-      .top-news > .lead-story,
-      .side-article,
-      .top-lead-stack .secondary-column,
-      .major-container .secondary-column,
-      .matrix-item):hover {
-    background-color: var(--article-hl);
-    box-shadow: 0 0 0 10px var(--article-hl);
-    border-radius: 8px;
-  }
-}
+  /* its divider would curl at the
