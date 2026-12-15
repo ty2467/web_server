@@ -84,6 +84,15 @@ class NewsController {
             "'美洲頭條','天天話題','美國觀察','中美關係','工商新聞','出海專區'," +
                     "'CES消費電子展','美洲台探訪','商務合作','西望成都', '際會', '誠聘英才Career'";
 
+    //for removing the front when an item gets in through column at the end of the where clause.
+    private static final String FRONT_PASSES =
+            "(  (front = 'super_main' AND intra_section_zone = 0 AND rn_slot <= 1) " +
+                    " OR (front = 'main'     AND intra_section_zone = 0 AND rn_slot <= " + ROTISSERIE_CAP + ") " +
+                    " OR (front = 'sub_main' AND intra_section_zone = 0 AND rn_slot <= 1) " +
+                    " OR (front = 'tertiary' AND intra_section_zone = 0 AND rn_slot <= 1) " +
+                    " OR (front IS NOT NULL  AND intra_section_zone = 1 AND rn_slot <= 4) " +
+                    " OR (front IS NOT NULL  AND intra_section_zone = 2 AND rn_slot <= 3) )";
+
     @GetMapping("/home-page")
     public PageDataDTO getHomePageData() {
         PageDataDTO data = new PageDataDTO();
@@ -106,31 +115,29 @@ class NewsController {
 // both. Rare, and dropping a 栏目 article to enforce a front cap is worse.
 
         String sql =
-                "SELECT id, slug, title, dek, category, section_zone, intra_section_zone, " +
+                "SELECT id, slug, title, dek, category, " +
+                        "       CASE WHEN " + FRONT_PASSES + " THEN raw_zone ELSE 'column' END AS section_zone, " +
+                        "       CASE WHEN " + FRONT_PASSES + " THEN raw_intra ELSE NULL END AS intra_section_zone, " +
                         "       cover_media_url " +
                         "FROM ( " +
-                        "  SELECT h.*, " +
+                        "  SELECT h.id, h.slug, h.title, h.dek, h.category, h.cover_media_url, h.date_time, " +
+                        "         h.section_zone AS raw_zone, " +
+                        "         h.intra_section_zone AS raw_intra, " +
+                        "         h.intra_section_zone AS intra_section_zone, " +
                         "         " + FRONT_OF + " AS front, " +
-                        "         (FIND_IN_SET('column', section_zone) > 0) AS is_column, " +
+                        "         (FIND_IN_SET('column', h.section_zone) > 0) AS is_column, " +
                         "         ROW_NUMBER() OVER ( " +
-                        "           PARTITION BY " + FRONT_OF + ", intra_section_zone " +
-                        "           ORDER BY date_time DESC) AS rn_slot, " +
+                        "           PARTITION BY " + FRONT_OF + ", h.intra_section_zone " +
+                        "           ORDER BY h.date_time DESC) AS rn_slot, " +
                         "         ROW_NUMBER() OVER ( " +
-                        "           PARTITION BY category, (FIND_IN_SET('column', section_zone) > 0) " +
-                        "           ORDER BY date_time DESC) AS rn_col " +
+                        "           PARTITION BY h.category, (FIND_IN_SET('column', h.section_zone) > 0) " +
+                        "           ORDER BY h.date_time DESC) AS rn_col " +
                         "  FROM home_page h " +
-                        "  WHERE section_zone IS NOT NULL AND section_zone <> '' " +
-                        "    AND category IN (" + LIVE_CATEGORIES + ") " +
+                        "  WHERE h.section_zone IS NOT NULL AND h.section_zone <> '' " +
+                        "    AND h.category IN (" + LIVE_CATEGORIES + ") " +
                         ") ranked " +
-                        "WHERE (front = 'super_main' AND intra_section_zone = 0 AND rn_slot <= 1) " +
-                        "   OR (front = 'main'     AND intra_section_zone = 0 AND rn_slot <= " + ROTISSERIE_CAP + ") " +
-                        "   OR (front = 'sub_main' AND intra_section_zone = 0 AND rn_slot <= 1) " +
-                        "   OR (front = 'tertiary' AND intra_section_zone = 0 AND rn_slot <= 1) " +
-                        "   OR (front IS NOT NULL  AND intra_section_zone = 1 AND rn_slot <= 4) " +
-                        "   OR (front IS NOT NULL  AND intra_section_zone = 2 AND rn_slot <= 3) " +
-                        "   OR (is_column AND rn_col <= 4) " +
+                        "WHERE " + FRONT_PASSES + " OR (is_column AND rn_col <= 4) " +
                         "ORDER BY " + CATEGORY_RANK + " = 0, " + CATEGORY_RANK + ", date_time DESC";
-        data.articlePool = queryArticles(sql);
 
         return data;
     }
