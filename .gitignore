@@ -3,3 +3,4 @@
 /writer_back/src/main/resources/static/*.css
 reader_back/src/main/resources/static/*
 !reader_back/src/main/resources/static/pages/
+!reader_back/src/main/resources/static/404.html

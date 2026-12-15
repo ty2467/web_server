@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 · 鳳凰衛視美洲台</title>
+    <style>
+        body { margin: 0; }
+
+        /* ===== shell: header ===== */
+        .container { width: 100%; padding: 0 15px; box-sizing: border-box; }
+        .logo-bar { padding: 15px 0; }
+        .logo-container {
+          display: flex; align-items: center; justify-content: space-between;
+          gap: 12px; flex-wrap: wrap;
+          font-size: 32px; line-height: 1.2;
+          width: calc(100% - 40px); max-width: 1400px; margin: 0 auto;
+        }
+        .logo-image { width: 220px; height: auto; display: block; }
+        .top-link {
+          order: 1; flex: 1 1 100%; text-align: center; position: relative;
+          color: #ee812b; font-size: 0.95rem; font-weight: 800; text-decoration: none;
+        }
+        .top-link:hover { text-decoration: underline; }
+        .search-group { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .careers-banner { display: block; flex-shrink: 0; }
+        .careers-banner img { height: 50px; width: auto; display: block; }
+
+        /* ===== shell: menu ===== */
+        .menu-bar {
+          background: #E77431; overflow-x: auto;
+          -webkit-overflow-scrolling: touch; margin: 0 -15px;
+        }
+        .menu-bar ul {
+          list-style: none; margin: 0 auto; padding: 0 35px; box-sizing: border-box;
+          display: flex; white-space: nowrap; width: max-content;
+          min-width: min(100%, 1470px); max-width: 1470px;
+        }
+        .menu-bar li { flex: 1 0 auto; text-align: center; }
+        .menu-bar a {
+          display: block; padding: 12px 15px; color: white; text-decoration: none;
+          font-weight: 500; font-size: 14px;
+        }
+        .menu-bar li:hover { background: rgba(255, 255, 255, 0.2); }
+
+        main { margin-top: 20px; }
+
+        /* ===== 404 card: search-panel styling ===== */
+        .nf-panel {
+          width: calc(100% - 40px); max-width: 1400px; margin: 20px auto 0;
+          padding: 20px 24px;
+          background: linear-gradient(135deg, #fffcf9 0%, #fff5ed 100%);
+          border: 1px solid rgba(238, 129, 43, 0.12);
+          border-radius: 24px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.04);
+          box-sizing: border-box;
+          animation: searchIn 0.25s ease-out;
+        }
+        @keyframes searchIn {
+          from { opacity: 0; transform: translateY(-6px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .nf-head {
+          display: flex; justify-content: space-between; align-items: center;
+          margin-bottom: 14px; gap: 10px;
+        }
+        .nf-title {
+          display: flex; align-items: center; gap: 10px; min-width: 0;
+          font-size: 1.05rem; font-weight: 800; color: #ee812b; letter-spacing: -0.02em;
+        }
+        .nf-code {
+          flex-shrink: 0; background: rgba(238, 129, 43, 0.1); color: #ee812b;
+          padding: 4px 12px; border-radius: 20px;
+          font-size: 0.75rem; font-weight: 700; letter-spacing: 0;
+        }
+        .nf-lang {
+          flex-shrink: 0; height: 32px; min-width: 32px; padding: 0 10px;
+          border: none; border-radius: 16px;
+          background: rgba(238, 129, 43, 0.1); color: #ee812b;
+          font-size: 0.75rem; font-weight: 700; cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .nf-lang:hover { background: #ee812b; color: #fff; }
+
+        .nf-body {
+          padding: 12px;
+          background: rgba(255, 255, 255, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.8);
+          border-radius: 16px;
+        }
+        .nf-path {
+          align-self: flex-start; display: inline-block; max-width: 100%;
+          background: rgba(238, 129, 43, 0.1); color: #ee812b;
+          padding: 2px 10px; border-radius: 10px;
+          font-size: 0.7rem; font-weight: 700;
+          overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+          box-sizing: border-box;
+        }
+        .nf-body strong {
+          display: block; margin-top: 6px;
+          color: #1c252e; font-size: 0.95rem; line-height: 1.35;
+        }
+        .nf-body p { margin: 4px 0 0; font-size: 0.8rem; color: #888; }
+
+        .nf-home {
+          display: block; width: max-content; margin: 14px auto 0;
+          background: rgba(238, 129, 43, 0.1); color: #ee812b;
+          padding: 8px 20px; border-radius: 12px;
+          font-size: 0.8rem; font-weight: 700; text-decoration: none;
+          transition: all 0.2s ease;
+        }
+        .nf-home:hover { background: #ee812b; color: #fff; }
+
+        .nf-panel:lang(zh) { font-family: "Noto Serif TC", "Songti TC", serif; }
+        .nf-panel:lang(en) { font-family: "Source Serif 4", Georgia, serif; }
+
+        /* ===== shell: footer ===== */
+        .site-footer {
+          background-color: #ee812b; color: white;
+          padding: 30px 20px 15px 20px; font-size: 12px; margin-top: 40px;
+        }
+        .footer-columns { max-width: 1200px; margin: 0 auto 20px auto; }
+        .footer-column h4 {
+          font-size: 14px; margin-bottom: 10px; text-transform: uppercase;
+          font-weight: bold; text-align: center;
+        }
+        .footer-column ul {
+          list-style: none; padding: 0; margin: 0;
+          display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px 20px;
+        }
+        .footer-column li { margin: 0; }
+        .footer-column a {
+          display: block; padding: 10px 16px; color: white; text-decoration: none;
+          font-size: 16px; font-weight: 500;
+        }
+        .footer-column a:hover { text-decoration: underline; }
+        .footer-bottom { text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.8); }
+
+        /* ===== tablet ===== */
+        @media (min-width: 768px) {
+          .container { padding: 0 30px; }
+          .menu-bar { margin: 0 -30px; }
+          .menu-bar ul { padding: 0 50px; min-width: min(100%, 1500px); max-width: 1500px; }
+          .logo-image { width: 280px; }
+          .search-group { gap: 16px; }
+          .careers-banner img { height: 63px; }
+        }
+
+        /* ===== desktop ===== */
+        @media (min-width: 1100px) {
+          .logo-bar { padding: 20px 0; }
+          .logo-image { width: 360px; margin-right: 15px; }
+          .top-link {
+            order: 0; flex: 1;
+            left: clamp(0px, calc(50vw - 590px), 160px);
+            font-size: 1.05rem;
+          }
+          .careers-banner img { height: 80px; }
+          .menu-bar a { padding: 15px 20px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="logo-bar">
+        <div class="logo-container">
+            <a href="/home"><img src="/MainLogo.png" alt="PhoenixTV Logo" class="logo-image"></a>
+
+            <a class="top-link" href="/survey">鳳凰衛視美洲台觀眾問卷調查!</a>
+
+            <div class="search-group">
+                <a href="/careers" class="careers-banner">
+                    <img src="/916462645_1661442469329046_4049821898739051020_n.jpg" alt="">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="/category/美洲頭條">美洲頭條</a></li>
+            <li><a href="/category/天天話題">天天話題</a></li>
+            <li><a href="/category/美國觀察">美國觀察</a></li>
+            <li><a href="/category/工商新聞">工商新聞</a></li>
+            <li><a href="/category/出海專區">出海專區</a></li>
+            <li><a href="/category/CES消費電子展">CES消費電子展</a></li>
+            <li><a href="/category/美洲台探訪">美洲台探訪</a></li>
+            <li><a href="/category/商務合作">商務合作</a></li>
+            <li><a href="/category/中美關係">中美關係</a></li>
+            <li><a href="/category/際會">際會</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="nf-panel" id="nf" lang="en">
+            <div class="nf-head">
+                <div class="nf-title">
+                    <span data-i18n="title">Page not found</span>
+                    <span class="nf-code">404</span>
+                </div>
+                <button class="nf-lang" id="nf-toggle" type="button">中</button>
+            </div>
+
+            <div class="nf-body">
+                <span class="nf-path" id="nf-path"></span>
+                <strong data-i18n="head">The page you requested does not exist or has been removed.</strong>
+                <p data-i18n="sub">Check the URL, or head back to the homepage for the latest news.</p>
+            </div>
+
+            <a class="nf-home" href="/home" data-i18n="home">Back to home</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="/about">關於我們</a></li>
+                    <li><a href="/contact">聯絡我們</a></li>
+                    <li><a href="/careers">誠聘英才</a></li>
+                    <li><a href="/terms">使用條款</a></li>
+                    <li><a href="/privacy">隱私條款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Phoenix TV USA. All rights reserved.
+        </div>
+    </footer>
+</div>
+
+<script>
+    (function () {
+      var UI = {
+        zh: { title: '找不到此頁面', head: '您訪問的頁面不存在或已被移除。',
+              sub: '請檢查網址，或返回首頁瀏覽最新新聞。', home: '返回首頁', toggle: 'EN', lang: 'zh-Hant' },
+        en: { title: 'Page not found', head: 'The page you requested does not exist or has been removed.',
+              sub: 'Check the URL, or head back to the homepage for the latest news.', home: 'Back to home', toggle: '中', lang: 'en' }
+      };
+      var lang = 'en';
+      var panel = document.getElementById('nf');
+      var toggle = document.getElementById('nf-toggle');
+
+      var path = decodeURIComponent(location.pathname);
+      document.getElementById('nf-path').textContent = path;
+
+      function render() {
+        var t = UI[lang];
+        panel.setAttribute('lang', t.lang);
+        toggle.textContent = t.toggle;
+        panel.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t[el.getAttribute('data-i18n')];
+        });
+      }
+
+      toggle.addEventListener('click', function () {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        render();
+      });
+    })();
+</script>
+</body>
+</html>
