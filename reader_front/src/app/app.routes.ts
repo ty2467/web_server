@@ -11,6 +11,7 @@ import { AboutComponent } from './about/about.component';
 import { StaticPageComponent } from './static-page/static-page.component';
 import { ContactComponent } from './contact/contact.component';
 import { SurveyComponent } from './survey/survey.component';
+import { NotFoundComponent } from './not-found/not-found.component';
 
 const staticHtml = (file: string) => () =>
   inject(HttpClient).get(`/pages/${file}`, { responseType: 'text' }).pipe(
