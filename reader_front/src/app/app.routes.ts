@@ -110,5 +110,6 @@ export const routes: Routes = [
     resolve: { html: staticHtml('privacy.html') }
   },
   { path: 'survey', component: SurveyComponent },
-  { path: '', redirectTo: '/home', pathMatch: 'full' }
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '**', component: NotFoundComponent }
 ];

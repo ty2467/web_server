@@ -1,0 +1,17 @@
+<section class="nf-panel" [attr.lang]="t().lang">
+  <div class="nf-head">
+    <div class="nf-title">
+      <span>{{ t().title }}</span>
+      <span class="nf-code">404</span>
+    </div>
+    <button class="nf-lang" type="button" (click)="toggleLang()">{{ t().toggle }}</button>
+  </div>
+
+  <div class="nf-body">
+    <span class="nf-path">{{ path }}</span>
+    <strong>{{ t().head }}</strong>
+    <p>{{ t().sub }}</p>
+  </div>
+
+  <a class="nf-home" routerLink="/home">{{ t().home }}</a>
+</section>
