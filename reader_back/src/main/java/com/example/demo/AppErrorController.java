@@ -13,18 +13,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class AppErrorController implements ErrorController {
 
-    private final Resource notFoundPage = new ClassPathResource("static/404.html");
+    private final Resource indexHtml = new ClassPathResource("static/index.html");
 
     @RequestMapping("/error")
     public ResponseEntity<Resource> handleError(HttpServletRequest request) {
         Object code = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
         int status = (code instanceof Integer i) ? i : 500;
 
-        if (status == 404) {
-            return ResponseEntity.status(404)
+        String uri = (String) request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
+
+        if (status == 404 && isSpaRoute(request.getMethod(), uri)) {
+            return ResponseEntity.ok()
                     .contentType(MediaType.TEXT_HTML)
-                    .body(notFoundPage);
+                    .body(indexHtml);
         }
         return ResponseEntity.status(status).build();
+    }
+
+    /** GET page paths only: not the API, and not a missing file (last segment has an extension). */
+    private static boolean isSpaRoute(String method, String uri) {
+        if (!"GET".equals(method) || uri == null || uri.startsWith("/api/")) return false;
+        String last = uri.substring(uri.lastIndexOf('/') + 1);
+        return !last.contains(".");
     }
 }
