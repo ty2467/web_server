@@ -138,6 +138,7 @@ class NewsController {
                         ") ranked " +
                         "WHERE " + FRONT_PASSES + " OR (is_column AND rn_col <= 4) " +
                         "ORDER BY " + CATEGORY_RANK + " = 0, " + CATEGORY_RANK + ", date_time DESC";
+        data.articlePool = queryArticles(sql);
 
         return data;
     }
