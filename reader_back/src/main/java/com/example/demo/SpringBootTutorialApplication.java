@@ -66,9 +66,12 @@ class NewsController {
      * to lose by using it — the column was never indexed and the table is
      * scanned regardless.
      */
+    /** 美國觀察 rows ordered as 美洲頭條. Official category untouched. */
+    private static final String HEADLINE_OVERRIDE_IDS = "1391";
 
     private static final String CATEGORY_RANK =
-            "FIELD(CASE WHEN category = '誠聘英才Career' THEN '美洲頭條' ELSE category END, " +
+            "FIELD(CASE WHEN category = '誠聘英才Career' OR id IN (" + HEADLINE_OVERRIDE_IDS + ") " +
+                    "THEN '美洲頭條' ELSE category END, " +
                     "'美洲頭條', '中美關係','美國觀察', '工商新聞', " +
                     "'CES消費電子展', '天天話題', '出海專區', '美洲台探訪', '商務合作','西望成都','際會')";
 
